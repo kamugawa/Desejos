@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobile Interactive Player</title>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+  <body>
+    <div class="background-pattern"></div>
+    <div class="container">
+      <div class="content">
+        <div class="text-content">
+          <h1 class="title">Amor para você !!</h1>
+          <p class="subtitle">Relaxe e aproveite sua musiquinha, risos 💓</p>
+        </div>
+<audio id="audioPlayer">
+  <source src="1.mp3" type="audio/mpeg">
+</audio>
+        <div class="player-card">
+          <div class="album-art">
+            <div class="vinyl-disc"></div>
+          </div>
+
+          <div class="song-info">
+            <h2 class="song-title">Nossos Desejos!</h2>
+            <p class="artist">Otavin, marido, SEU!</p>
+          </div>
+
+          <div class="progress-container">
+            <div class="time current-time">0:00</div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="time total-time">0:00</div>
+          </div>
+
+          <div class="controls">
+            <button class="control-btn" id="prevBtn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                <line x1="5" y1="19" x2="5" y2="5"></line>
+              </svg>
+            </button>
+
+            <button class="control-btn play-btn" id="playBtn">
+              <svg class="play-icon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <svg class="pause-icon hidden" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+            </button>
+
+            <button class="control-btn" id="nextBtn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="volume-container">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+const audio = document.getElementById("audioPlayer");
+const playBtn = document.getElementById("playBtn");
+const playIcon = playBtn.querySelector(".play-icon");
+const pauseIcon = playBtn.querySelector(".pause-icon");
+
+const progressBar = document.querySelector(".progress-bar");
+const progressFill = document.querySelector(".progress-fill");
+const currentTimeEl = document.querySelector(".current-time");
+const totalTimeEl = document.querySelector(".total-time");
+
+const volumeSlider = document.getElementById("volumeSlider");
+
+// ▶️ Play / Pause
+playBtn.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play();
+    playIcon.classList.add("hidden");
+    pauseIcon.classList.remove("hidden");
+  } else {
+    audio.pause();
+    playIcon.classList.remove("hidden");
+    pauseIcon.classList.add("hidden");
+  }
+});
+
+// ⏱️ Atualizar tempo e barra
+audio.addEventListener("timeupdate", () => {
+  const current = audio.currentTime;
+  const duration = audio.duration;
+
+  progressFill.style.width = (current / duration) * 100 + "%";
+
+  currentTimeEl.textContent = formatTime(current);
+  totalTimeEl.textContent = formatTime(duration);
+});
+
+// ⏩ Clicar na barra para pular
+progressBar.addEventListener("click", (e) => {
+  const width = progressBar.clientWidth;
+  const clickX = e.offsetX;
+  audio.currentTime = (clickX / width) * audio.duration;
+});
+
+// 🔊 Volume
+volumeSlider.addEventListener("input", () => {
+  audio.volume = volumeSlider.value / 100;
+});
+
+// ⏱️ Formatador de tempo
+function formatTime(seconds) {
+  if (isNaN(seconds)) return "0:00";
+  const min = Math.floor(seconds / 60);
+  const sec = Math.floor(seconds % 60);
+  return `${min}:${sec < 10 ? "0" + sec : sec}`;
+}
+</script>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
